@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedTrust | Smart Medicine Verification</title>
+<script src="https://unpkg.com/html5-qrcode"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#f3f8fa;color:#243b48}
+header{background:#082f40;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:27px;font-weight:bold}.logo span{color:#42dfbd}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px;font-weight:bold}
+nav a:hover{color:#42dfbd}
+.hero{background:linear-gradient(120deg,#082f40,#087e8b,#24b99d);color:white;padding:75px 8%;display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap}
+.hero-content{max-width:650px}.hero h1{font-size:46px;margin-bottom:20px}
+.hero p{font-size:17px;line-height:1.8;margin-bottom:25px}
+.hero-icon{font-size:120px}
+.btn{display:inline-block;padding:14px 23px;background:#42dfbd;color:#073746;border:0;border-radius:8px;text-decoration:none;font-weight:bold;cursor:pointer;margin:5px}
+section{padding:60px 8%}
+.heading{text-align:center;font-size:31px;color:#082f40;margin-bottom:12px}
+.sub{text-align:center;color:#71838d;margin-bottom:35px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.card{background:white;padding:26px;border-radius:16px;box-shadow:0 5px 20px #dce8ec;border-bottom:4px solid #36cbb0;transition:.3s}
+.card:hover{transform:translateY(-6px)}
+.card-icon{font-size:40px;margin-bottom:14px}
+.card h3{color:#087e8b;margin-bottom:12px}
+.card p{font-size:14px;line-height:1.8;color:#657983}
+.form-box{max-width:720px;margin:auto;background:white;padding:30px;border-radius:16px;box-shadow:0 6px 25px #dce8ec}
+label{display:block;font-weight:bold;margin-top:12px;color:#294b59}
+input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #d4e0e5;border-radius:8px;font-size:15px}
+input:focus,select:focus{outline:2px solid #42cbb0}
+.action{width:100%;padding:14px;background:#087e8b;color:white;border:0;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:12px}
+.action:hover{background:#082f40}
+.result{padding:18px;border-radius:10px;margin-top:18px;line-height:1.8;overflow-wrap:anywhere}
+.success{background:#e0f7eb;color:#12643d}
+.warning{background:#fff0d9;color:#875000}
+.error{background:#ffe4e4;color:#9b2424}
+.scanner{max-width:420px;margin:20px auto}
+table{width:100%;border-collapse:collapse;margin-top:15px;background:white}
+th,td{padding:12px;border:1px solid #dce5e9;text-align:left}
+th{background:#087e8b;color:white}
+.faq{background:white;padding:22px;margin:12px 0;border-radius:10px;box-shadow:0 3px 12px #e0e9eb}
+.faq h3{color:#087e8b;margin-bottom:10px}
+footer{background:#082f40;color:white;text-align:center;padding:35px;line-height:2}
+footer h2{color:#42dfbd}
+@media(max-width:700px){
+header{justify-content:center}nav{justify-content:center}
+.hero{text-align:center;justify-content:center}
+.hero h1{font-size:34px}.hero-icon{font-size:85px}
+section{padding:45px 5%}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">💊 Med<span>Trust</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#modules">Modules</a>
+<a href="#register">Register</a>
+<a href="#verify">Verify</a>
+<a href="#database">Database</a>
+<a href="#history">History</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<div class="hero-content">
+<h1>Smart Medicine Verification System</h1>
+<p>A smart healthcare platform to check medicine information, scan QR codes, identify expiry dates and maintain verification history.</p>
+<a class="btn" href="#verify">Verify Medicine →</a>
+<a class="btn" href="#modules">Explore Modules</a>
+</div>
+<div class="hero-icon">🏥</div>
+</div>
+
+<section>
+<h2 class="heading">Welcome to MedTrust</h2>
+<p class="sub">Technology for medicine information and patient awareness</p>
+<div class="cards">
+<div class="card"><div class="card-icon">🛡️</div><h3>Patient Safety</h3><p>Access useful medicine safety information and awareness.</p></div>
+<div class="card"><div class="card-icon">🔍</div><h3>Quick Checking</h3><p>Enter product details and check available medicine records.</p></div>
+<div class="card"><div class="card-icon">❤️</div><h3>Healthcare Support</h3><p>Explore helpful healthcare information and patient services.</p></div>
+</div>
+</section>
+
+<section id="modules" style="background:#eaf4f6">
+<h2 class="heading">Five Main Modules</h2>
+<p class="sub">All modules in one integrated platform</p>
+<div class="cards">
+<div class="card"><div class="card-icon">👤</div><h3>01. Registration & Login</h3><p>User registration and profile management.</p></div>
+<div class="card"><div class="card-icon">📷</div><h3>02. QR Code Scanner</h3><p>Scan a medicine QR code to read its information.</p></div>
+<div class="card"><div class="card-icon">🔐</div><h3>03. Verification Engine</h3><p>Compare medicine information with available records and check expiry.</p></div>
+<div class="card"><div class="card-icon">💊</div><h3>04. Drug Database</h3><p>Search medicine names, batch numbers and expiry details.</p></div>
+<div class="card"><div class="card-icon">📋</div><h3>05. Result & History</h3><p>View checking results and previously saved records.</p></div>
+</div>
+</section>
+
+<section id="register">
+<h2 class="heading">User Registration</h2>
+<p class="sub">Create your MedTrust profile</p>
+<div class="form-box">
+<label>Full Name</label><input id="username" placeholder="Enter your name">
+<label>Email Address</label><input id="email" type="email" placeholder="Enter email">
+<label>Mobile Number</label><input id="phone" placeholder="Enter mobile number">
+<label>User Type</label>
+<select id="role"><option>Patient</option><option>Pharmacist</option></select>
+<button class="action" onclick="registerUser()">Register Now</button>
+<div id="regResult"></div>
+</div>
+</section>
+
+<section id="verify" style="background:#eaf4f6">
+<h2 class="heading">Medicine Verification</h2>
+<p class="sub">Scan QR code or enter medicine details manually</p>
+<div class="form-box">
+<h3>📷 QR Code Scanner</h3>
+<div id="reader" class="scanner"></div>
+<button class="action" onclick="startScanner()">Start Camera Scanner</button>
+<button class="action" onclick="stopScanner()">Stop Scanner</button>
+<label>Or upload a QR image</label>
+<input type="file" id="qrFile" accept="image/*" onchange="scanImage(this)">
+<hr style="margin:24px 0;border:1px solid #eee">
+<h3>📝 Medicine Details</h3>
+<label>Medicine Name</label><input id="medicine" placeholder="Enter medicine name">
+<label>Batch Number</label><input id="batch" placeholder="Enter batch number">
+<label>Serial Number</label><input id="serial" placeholder="Enter serial number">
+<label>Expiry Date</label><input id="expiry" type="date">
+<button class="action" onclick="verifyMedicine()">Verify Medicine</button>
+<div id="verifyResult"></div>
+</div>
+</section>
+
+<section id="database">
+<h2 class="heading">Drug Database</h2>
+<p class="sub">Search available medicine records</p>
+<div class="form-box">
+<input id="search" placeholder="🔍 Search medicine..." oninput="searchMedicine()">
+<div id="databaseList"></div>
+</div>
+</section>
+
+<section id="history" style="background:#eaf4f6">
+<h2 class="heading">Verification History</h2>
+<p class="sub">Previously checked medicine details</p>
+<div class="form-box">
+<div id="historyList"></div>
+<button class="action" onclick="clearHistory()">Clear History</button>
+</div>
+</section>
+
+<section>
+<h2 class="heading">Additional Patient Services</h2>
+<p class="sub">More support for a safer healthcare experience</p>
+<div class="cards">
+<div class="card"><div class="card-icon">📅</div><h3>Expiry Awareness</h3><p>Understand medicine expiry dates and safe use.</p></div>
+<div class="card"><div class="card-icon">👨‍⚕️</div><h3>Pharmacist Support</h3><p>Consult a qualified pharmacist for medicine guidance.</p></div>
+<div class="card"><div class="card-icon">⚠️</div><h3>Report Suspicious Products</h3><p>Learn how to report suspicious products to the appropriate authority.</p></div>
+<div class="card"><div class="card-icon">📚</div><h3>Health Awareness</h3><p>Read useful information about responsible medicine use.</p></div>
+<div class="card"><div class="card-icon">🔔</div><h3>Medicine Reminders</h3><p>Follow reminders for your prescribed medicine schedule.</p></div>
+<div class="card"><div class="card-icon">📦</div><h3>Safe Storage</h3><p>Follow the storage instructions printed on medicine labels.</p></div>
+</div>
+</section>
+
+<section style="background:#eaf4f6">
+<h2 class="heading">Frequently Asked Questions</h2>
+<p class="sub">Quick help for users</p>
+<div class="faq"><h3>What is MedTrust?</h3><p>MedTrust is a medicine information and verification platform.</p></div>
+<div class="faq"><h3>How do I check medicine details?</h3><p>Scan the QR code or enter the medicine name, batch, serial number and expiry date.</p></div>
+<div class="faq"><h3>What if the medicine is expired?</h3><p>The system displays an expired status when the expiry date has passed.</p></div>
+<div class="faq"><h3>Can I upload a QR image?</h3><p>Yes. Select a QR image from your device in the verification section.</p></div>
+</section>
+
+<footer>
+<h2>💊 MedTrust</h2>
+<p>Smart Medicine Verification System</p>
+<p>Medicine Information | Patient Safety | Healthcare Awareness</p>
+<p>© 2026 MedTrust. All Rights Reserved.</p>
+</footer>
+
+<script>
+const medicines=[
+{name:"Paracetamol 500 mg",batch:"PCM2024",serial:"MED123456",expiry:"2025-01-01"},
+{name:"Amoxicillin 250 mg",batch:"AMX2024",serial:"MED654321",expiry:"2025-02-15"}
+];
+
+function registerUser(){
+let name=document.getElementById("username").value.trim();
+let mail=document.getElementById("email").value.trim();
+let mobile=document.getElementById("phone").value.trim();
+if(!name||!mail||!mobile){alert("Please fill all fields.");return;}
+let users=JSON.parse(localStorage.getItem("medtrustUsers")||"[]");
+if(users.some(u=>u.email===mail)){alert("Email already registered.");return;}
+users.push({name:name,email:mail,phone:mobile,role:document.getElementById("role").value});
+localStorage.setItem("medtrustUsers",JSON.stringify(users));
+document.getElementById("regResult").innerHTML='<div class="result success">Registration completed successfully!</div>';
+}
+
+let scanner=null;
+
+function fillQR(text){
+let data={};
+try{
+let obj=JSON.parse(text);
+data.name=obj.name||obj.medicine||"";
+data.batch=obj.batch||obj.batchNumber||"";
+data.serial=obj.serial||obj.serialNumber||"";
+data.expiry=obj.expiry||obj.expiryDate||"";
+}catch(e){
+text.split(/\r?\n/).forEach(line=>{
+let p=line.indexOf(":");
+if(p<0)return;
+let key=line.slice(0,p).trim().toLowerCase();
+let val=line.slice(p+1).trim();
+if(key.includes("medicine")||key==="name")data.name=val;
+if(key.includes("batch"))data.batch=val;
+if(key.includes("serial"))data.serial=val;
+if(key.includes("expiry"))data.expiry=val;
+});
+}
+document.getElementById("medicine").value=data.name||"";
+document.getElementById("batch").value=data.batch||"";
+document.getElementById("serial").value=data.serial||"";
+document.getElementById("expiry").value=data.expiry||"";
+}
+
+function startScanner(){
+if(!window.Html5Qrcode){alert("Scanner library could not load. Check your internet connection.");return;}
+if(scanner)return;
+scanner=new Html5Qrcode("reader");
+scanner.start({facingMode:"environment"},{fps:10,qrbox:220},
+text=>{fillQR(text);stopScanner();},
+()=>{}).catch(err=>{scanner=null;alert("Camera unavailable. Allow camera permission and use HTTPS or localhost.");});
+}
+
+function stopScanner(){
+if(!scanner)return;
+let old=scanner;
+scanner=null;
+old.stop().then(()=>old.clear()).catch(()=>{});
+}
+
+async function scanImage(input){
+if(!input.files||!input.files[0])return;
+if(!window.Html5Qrcode){alert("QR library could not load.");return;}
+let reader=new Html5Qrcode("reader");
+try{
+let text=await reader.scanFile(input.files[0],true);
+fillQR(text);
+alert("QR information loaded successfully.");
+}catch(e){alert("Could not read this QR image. Please try another image.");}
+finally{reader.clear();}
+}
+
+function verifyMedicine(){
+let name=document.getElementById("medicine").value.trim();
+let batchNo=document.getElementById("batch").value.trim();
+let serialNo=document.getElementById("serial").value.trim();
+let exp=document.getElementById("expiry").value;
+let result=document.getElementById("verifyResult");
+if(!name||!batchNo||!serialNo||!exp){alert("Please enter all medicine details.");return;}
+
+let record=medicines.find(m=>
+m.name.toLowerCase()===name.toLowerCase()&&
+m.batch.toLowerCase()===batchNo.toLowerCase()&&
+m.serial.toLowerCase()===serialNo.toLowerCase()&&
+m.expiry===exp
+);
+
+let status,html;
+if(!record){
+status="RECORD NOT FOUND";
+html='<div class="result warning"><h3>⚠️ Record Not Found</h3><p>The entered details do not match the records available in this system. Please contact a pharmacist or manufacturer for official verification.</p></div>';
+}else{
+let today=new Date();
+today.setHours(0,0,0,0);
+let expiryDate=new Date(exp+"T00:00:00");
+if(expiryDate<today){
+status="EXPIRED";
+html='<div class="result error"><h3>⛔ Medicine Expired</h3><p>The recorded expiry date has passed. Do not use this medicine. Ask a pharmacist for advice.</p></div>';
+}else{
+status="EXPIRY DATE VALID";
+html='<div class="result success"><h3>✓ Registered Record Found</h3><p>The details match a record in this system and the entered expiry date has not passed. This does not independently prove authenticity.</p></div>';
+}
+}
+result.innerHTML=html;
+let history=JSON.parse(localStorage.getItem("medtrustHistory")||"[]");
+history.unshift({name,batch:batchNo,serial:serialNo,expiry:exp,status,date:new Date().toLocaleString()});
+localStorage.setItem("medtrustHistory",JSON.stringify(history.slice(0,30)));
+showHistory();
+}
+
+function searchMedicine(){
+let q=document.getElementById("search").value.toLowerCase();
+let found=medicines.filter(m=>
+m.name.toLowerCase().includes(q)||m.batch.toLowerCase().includes(q)
+);
+displayDatabase(found);
+}
+
+function displayDatabase(items){
+let box=document.getElementById("databaseList");
+if(!items.length){box.innerHTML="<p>No matching records found.</p>";return;}
+box.innerHTML="<table><tr><th>Medicine</th><th>Batch</th><th>Expiry Date</th></tr>"+
+items.map(m=>"<tr><td>"+m.name+"</td><td>"+m.batch+"</td><td>"+m.expiry+"</td></tr>").join("")+"</table>";
+}
+
+function showHistory(){
+let items=JSON.parse(localStorage.getItem("medtrustHistory")||"[]");
+let box=document.getElementById("historyList");
+if(!items.length){box.innerHTML="<p>No verification history available.</p>";return;}
+box.innerHTML="<table><tr><th>Medicine</th><th>Status</th><th>Date Checked</th></tr>"+
+items.map(m=>"<tr><td>"+escapeHTML(m.name)+"</td><td>"+escapeHTML(m.status)+"</td><td>"+escapeHTML(m.date)+"</td></tr>").join("")+"</table>";
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function clearHistory(){
+if(confirm("Clear all verification history?")){
+localStorage.removeItem("medtrustHistory");
+showHistory();
+}
+}
+
+displayDatabase(medicines);
+showHistory();
+</script>
+</body>
+</html>
